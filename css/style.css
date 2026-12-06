@@ -1,0 +1,306 @@
+/* ========== BASE ========== */
+
+/* Tira as margens que o navegador coloca sozinho */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  color: #333333;
+  background-color: #f4f8f1;
+  line-height: 1.6;
+}
+
+a {
+  text-decoration: none;
+}
+
+h1, h2, h3 {
+  color: #14532d;
+}
+
+/* Centraliza o conteúdo e limita a largura */
+.container {
+  width: 90%;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+
+/* ========== CABEÇALHO ========== */
+
+header {
+  background-color: #14532d;
+  padding: 15px 0;
+}
+
+/* Logo de um lado e menu do outro */
+header .container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  font-family: "Great Vibes", cursive;
+  font-size: 34px;
+  color: #ffffff;
+}
+
+nav a {
+  color: #ffffff;
+  margin-left: 25px;
+}
+
+nav a:hover,
+nav a.ativo {
+  color: #a5d16f;
+}
+
+
+/* ========== BOTÃO ========== */
+
+.botao {
+  display: inline-block;
+  background-color: #7cb342;
+  color: #ffffff;
+  padding: 12px 30px;
+  border-radius: 30px;
+  font-weight: bold;
+}
+
+.botao:hover {
+  background-color: #14532d;
+}
+
+
+/* ========== CARROSSEL ========== */
+
+.carrossel {
+  background-color: #1b5e20;
+  color: #ffffff;
+  text-align: center;
+  padding: 90px 20px 30px;
+}
+
+/* Todos os slides ficam escondidos... */
+.slide {
+  display: none;
+}
+
+/* ...menos o que tem a classe "ativo" (o JavaScript troca essa classe) */
+.slide.ativo {
+  display: block;
+}
+
+.slide h2 {
+  color: #ffffff;
+  font-size: 38px;
+}
+
+.slide p {
+  font-size: 20px;
+  margin: 10px 0 25px;
+}
+
+/* Setas e bolinhas lado a lado, no centro */
+.controles {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  margin-top: 60px;
+}
+
+.seta {
+  background-color: transparent;
+  color: #ffffff;
+  border: none;
+  font-size: 24px;
+  cursor: pointer;
+}
+
+.bolinha {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 2px solid #ffffff;
+  background-color: transparent;
+  cursor: pointer;
+}
+
+.bolinha.ativo {
+  background-color: #ffffff;
+}
+
+
+/* ========== SEÇÕES ========== */
+
+.secao {
+  padding: 60px 0;
+}
+
+.secao h2 {
+  text-align: center;
+  font-size: 32px;
+  margin-bottom: 30px;
+}
+
+/* Faixa verde no topo das páginas internas */
+.titulo-pagina {
+  background-color: #1b5e20;
+  color: #ffffff;
+  text-align: center;
+  padding: 50px 20px;
+}
+
+.titulo-pagina h1 {
+  color: #ffffff;
+  font-size: 38px;
+}
+
+/* Faixa "entre em contato" */
+.chamada {
+  background-color: #dcedc8;
+  text-align: center;
+  padding: 50px 20px;
+}
+
+.chamada p {
+  margin: 10px 0 25px;
+}
+
+
+/* ========== CARDS ========== */
+
+/* Grid com 2 colunas do mesmo tamanho */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 25px;
+}
+
+.card {
+  background-color: #ffffff;
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+}
+
+.card h3 {
+  margin-bottom: 10px;
+}
+
+.card p {
+  margin-bottom: 10px;
+}
+
+.card .icone {
+  font-size: 40px;
+}
+
+.card ul {
+  margin: 15px 0 15px 20px;
+}
+
+.consulta {
+  color: #558b2f;
+  font-weight: bold;
+}
+
+
+/* ========== SOBRE ========== */
+
+/* Foto de um lado e texto do outro */
+.sobre {
+  display: flex;
+  align-items: center;
+  gap: 40px;
+}
+
+.sobre-foto {
+  width: 50%;
+  height: 350px;
+  background-color: #dcedc8;
+  border-radius: 12px;
+  font-size: 80px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.sobre-texto {
+  width: 50%;
+}
+
+.sobre-texto h2 {
+  text-align: left;
+}
+
+.sobre-texto p {
+  margin-bottom: 15px;
+}
+
+
+/* ========== RODAPÉ ========== */
+
+footer {
+  background-color: #14532d;
+  color: #ffffff;
+  text-align: center;
+  padding: 25px 20px;
+  font-size: 14px;
+}
+
+
+/* ========== RESPONSIVO ========== */
+
+/* Tablet (até 1024px) */
+@media (max-width: 1024px) {
+  .slide h2 {
+    font-size: 30px;
+  }
+
+  .sobre-foto {
+    height: 280px;
+  }
+}
+
+/* Celular (até 768px) */
+@media (max-width: 768px) {
+  /* Logo em cima e menu embaixo */
+  header .container {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  nav a {
+    margin: 0 8px;
+  }
+
+  .slide h2 {
+    font-size: 26px;
+  }
+
+  .slide p {
+    font-size: 16px;
+  }
+
+  /* Cards em 1 coluna */
+  .cards {
+    grid-template-columns: 1fr;
+  }
+
+  /* Foto em cima e texto embaixo */
+  .sobre {
+    flex-direction: column;
+  }
+
+  .sobre-foto,
+  .sobre-texto {
+    width: 100%;
+  }
+}
